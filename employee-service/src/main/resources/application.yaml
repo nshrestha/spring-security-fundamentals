@@ -1,0 +1,18 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: employee-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:employee_db}
+    username: ${POSTGRES_USER:sa}
+    password: ${POSTGRES_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+banking:
+  security:
+    jwt-secret: ${JWT_SECRET:change-this-development-secret-with-at-least-32-characters}
+

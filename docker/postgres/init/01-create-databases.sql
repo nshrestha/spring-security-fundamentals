@@ -1,0 +1,6 @@
+CREATE DATABASE auth_db;
+CREATE DATABASE user_db;
+CREATE DATABASE account_db;
+CREATE DATABASE transaction_db;
+CREATE DATABASE notification_db;
+CREATE DATABASE employee_db;

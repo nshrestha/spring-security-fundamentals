@@ -42,7 +42,6 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/actuator/health").permitAll()
-                        .requestMatchers("/api/v1/employees/**").authenticated()
                         .anyRequest().authenticated()
                 )
 
@@ -66,7 +65,7 @@ public class SecurityConfig {
             PasswordEncoder passwordEncoder) {
 
         UserDetails user = User.builder()
-                .username("employee")
+                .username("learner")
                 .password(passwordEncoder.encode("change-me"))
                 .roles("USER")
                 .build();

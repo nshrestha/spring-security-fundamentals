@@ -9,3 +9,10 @@ logging:
   level:
     org.springframework.security: DEBUG
     com.souvaniksaha.security: INFO
+
+  spring:
+    security:
+      user:
+        name: admin
+        password: admin123
+        roles: ADMIN

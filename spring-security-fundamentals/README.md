@@ -41,13 +41,10 @@ flowchart TD
     F --> G{"Authentication<br/>and authorization"}
     G -- "Unauthenticated / denied" --> H["SecurityExceptionHandler<br/>401 / 403"]
     G -- "Allowed" --> I["DispatcherServlet<br/>Spring MVC"]
-    I --> J["EmployeeController"]
-    J --> K["EmployeeService"]
-    K --> L["In-memory employee data"]
-    L --> K
-    K --> J
-    J --> M["ApiResponse / EmployeeResponse"]
-    M --> N["HTTP Client"]
+    I --> J["MVC Controller"]
+    J --> K["Application Service"]
+    K --> L["HTTP Response"]
+    L --> M["HTTP Client"]
     H --> N
 ```
 
@@ -80,23 +77,15 @@ src/main/java/com/souvaniksaha/spring_security_fundamentals/
 ├── SpringSecurityApplication.java
 ├── config/
 │   └── SecurityConfig.java
-├── controller/
-│   └── EmployeeController.java
 ├── dto/response/
-│   ├── ApiResponse.java
-│   └── EmployeeResponse.java
+│   └── ApiResponse.java
 ├── exception/
-│   ├── EmployeeNotFoundException.java
 │   ├── ErrorResponse.java
 │   └── GlobalExceptionHandler.java
 ├── filter/
 │   └── RequestLoggingFilter.java
-├── model/
-│   └── Employee.java
-├── security/
-│   └── SecurityExceptionHandler.java
-└── service/
-    └── EmployeeService.java
+└── security/
+    └── SecurityExceptionHandler.java
 ```
 
 The package namespace shown here is
@@ -114,52 +103,10 @@ GET /actuator/health
 
 This endpoint is configured as public.
 
-### Authenticated employee endpoints
+### Authenticated endpoints
 
-``` http
-GET /api/v1/employees
-GET /api/v1/employees/101
-```
-
-The current rules require authentication for employee endpoints and for
-other unmatched endpoints.
-
-``` bash
-curl -u employee:change-me http://localhost:8080/api/v1/employees
-```
-
-Illustrative success response:
-
-``` json
-{
-  "success": true,
-  "message": "Employees fetched successfully",
-  "data": [
-    {
-      "id": 101,
-      "name": "Rahul",
-      "department": "Engineering"
-    }
-  ],
-  "timestamp": "2026-11-22T15:30:00Z"
-}
-```
-
-The timestamp is generated at runtime; this value is an example.
-
-### Error response
-
-A missing employee is mapped to `404 Not Found` by the custom exception
-and MVC exception handler.
-
-``` json
-{
-  "success": false,
-  "message": "Employee not found with ID: 999",
-  "path": "/api/v1/employees/999",
-  "timestamp": "2026-11-22T15:30:00Z"
-}
-```
+Other application routes require HTTP Basic authentication. The public
+health endpoint is `/actuator/health`.
 
 Authentication and access failures occur before the controller. The
 configured `AuthenticationEntryPoint` and `AccessDeniedHandler` return
@@ -249,7 +196,7 @@ The application uses port `8080` unless changed in `application.yml`.
     Production authentication should be selected for the application's
     clients and threat model, commonly OAuth 2.0 / OpenID Connect or a
     properly configured resource server.
--   Demo credentials (`employee/change-me`, `admin/change-me-too`) must
+-   Demo credentials (`learner/change-me`, `admin/change-me-too`) must
     never be reused outside local development.
 -   Never log passwords, Authorization headers, tokens, session
     identifiers, or sensitive personal data. Log only safe request
